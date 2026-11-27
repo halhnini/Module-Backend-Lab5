@@ -1,4 +1,3 @@
-// src/middlewares/validator.middleware.js
 import { body, param, validationResult } from 'express-validator';
 
 const handleValidation = (req, res, next) => {

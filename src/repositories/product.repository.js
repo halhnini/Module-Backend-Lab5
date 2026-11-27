@@ -1,6 +1,3 @@
-// src/repositories/product.repository.js
-// Stockage en mémoire : les données sont réinitialisées à chaque redémarrage.
-
 let products = [
   { id: 1, name: 'Laptop Pro', price: 1200.50, stock: 15 },
   { id: 2, name: 'Souris Sans Fil', price: 25.99, stock: 50 },

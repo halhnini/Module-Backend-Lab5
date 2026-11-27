@@ -22,8 +22,6 @@ const document = {
     }
   ],
   components: {
-    // '@schemas' (et non 'schemas') : swagger-autogen recopie ces schémas OpenAPI tels quels,
-    // alors que 'schemas' serait traité comme un exemple et converti en schéma faux.
     '@schemas': {
       ProductInput: {
         type: 'object',

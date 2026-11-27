@@ -1,4 +1,3 @@
-// src/services/product.service.js
 import { productRepository } from '../repositories/product.repository.js';
 import { Product } from '../models/product.model.js';
 
@@ -32,13 +31,13 @@ export const productService = {
   },
 
   updateProduct: async (id, productData) => {
-    await productService.getProductById(id); // Vérifie l'existence
+    await productService.getProductById(id);
     validateProduct(productData);
     return await productRepository.update(id, productData);
   },
 
   deleteProduct: async (id) => {
-    await productService.getProductById(id); // Vérifie l'existence
+    await productService.getProductById(id);
     return await productRepository.delete(id);
   }
 };

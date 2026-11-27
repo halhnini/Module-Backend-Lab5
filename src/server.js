@@ -11,31 +11,24 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const swaggerFile = new URL('./docs/swagger-output.json', import.meta.url);
 
-// Génération automatique de la documentation
 await import('../swagger.js');
 
-// Chargement du fichier Swagger JSON
 const swaggerDocument = JSON.parse(
   fs.readFileSync(swaggerFile, 'utf8')
 );
 
-// Middleware pour parser le JSON
 app.use(express.json());
 
-// Route de test basique
 app.get('/', (req, res) => {
   res.json({ message: 'Bienvenue sur l\'API REST Product - LAB 5' });
 });
 
-// Enregistrement des routes des produits
 app.use('/api/products', productRoutes);
 
-// Documentation OpenAPI au format JSON
 app.get('/api-docs.json', (req, res) => {
   res.json(swaggerDocument);
 });
 
-// Interface interactive Swagger UI
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use((req, res) => {

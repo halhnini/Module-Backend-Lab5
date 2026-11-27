@@ -1,4 +1,3 @@
-// src/controllers/product.controller.js
 import { productService } from '../services/product.service.js';
 
 export const productController = {

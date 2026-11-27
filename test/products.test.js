@@ -3,7 +3,6 @@ import assert from 'node:assert';
 import { spawn } from 'node:child_process';
 import { Product } from '../src/models/product.model.js';
 
-// server.js démarre lui-même le serveur : on le lance dans un processus séparé.
 const PORT = 4000 + Math.floor(Math.random() * 1000);
 const base = `http://localhost:${PORT}`;
 let server;
@@ -18,14 +17,12 @@ const call = (method, url, body) =>
   fetch(base + url, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
 
 test('CRUD complet', async () => {
-  // Exemple de l'énoncé : GET /api/products/2
   assert.deepStrictEqual(await (await call('GET', '/api/products/2')).json(), {
     success: true, data: { id: 2, name: 'Souris Sans Fil', price: 25.99, stock: 50 },
   });
   const list = await (await call('GET', '/api/products')).json();
   assert.ok(list.success && list.count === list.data.length && list.count >= 3);
 
-  // Exemple de l'énoncé : POST /api/products
   let res = await call('POST', '/api/products', { name: 'Écran Samsung', price: 2500, stock: 20 });
   assert.strictEqual(res.status, 201);
   assert.deepStrictEqual(await res.json(), {
@@ -38,7 +35,7 @@ test('CRUD complet', async () => {
   res = await call('GET', `/api/products/${id}`);
   assert.strictEqual((await res.json()).data.name, 'Clavier');
 
-  assert.strictEqual((await call('PUT', `/api/products/${id}`, { price: 39.9 })).status, 400); // PUT complet exigé
+  assert.strictEqual((await call('PUT', `/api/products/${id}`, { price: 39.9 })).status, 400);
   res = await call('PUT', `/api/products/${id}`, { name: 'Clavier', price: 39.9, stock: 8 });
   assert.deepStrictEqual((await res.json()).data, { id, name: 'Clavier', price: 39.9, stock: 8 });
   assert.strictEqual((await call('PUT', '/api/products/999', { name: 'X', price: 1, stock: 1 })).status, 404);

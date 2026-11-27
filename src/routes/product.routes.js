@@ -8,7 +8,6 @@ import {
 
 const router = Router();
 
-// GET : Lister tous les produits
 router.get(
   '/',
   /* #swagger.tags = ['Products']
@@ -20,7 +19,6 @@ router.get(
   productController.getAll
 );
 
-// GET : Obtenir un produit par ID
 router.get(
   '/:id',
   /* #swagger.tags = ['Products']
@@ -44,7 +42,6 @@ router.get(
   productController.getById
 );
 
-// POST : Créer un produit
 router.post(
   '/',
   /* #swagger.tags = ['Products']
@@ -70,7 +67,6 @@ router.post(
   productController.create
 );
 
-// PUT : Mettre à jour entièrement un produit
 router.put(
   '/:id',
   /* #swagger.tags = ['Products']
@@ -100,7 +96,6 @@ router.put(
   productController.update
 );
 
-// PATCH : Modifier partiellement un produit
 router.patch(
   '/:id',
   /* #swagger.tags = ['Products']
@@ -130,7 +125,6 @@ router.patch(
   productController.patch
 );
 
-// DELETE : Supprimer un produit
 router.delete(
   '/:id',
   /* #swagger.tags = ['Products']
